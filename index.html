@@ -30,7 +30,7 @@ nav a.on{background:var(--red);color:#fff}
 .burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 /* HERO */
 .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#3a1d4f 100%);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:url(assets/pages/t2/p01.jpg) center/cover;opacity:.08;mix-blend-mode:luminosity}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(200,40,63,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(224,168,46,.18),transparent 40%)}
 .hero .in{max-width:1200px;margin:auto;padding:84px 24px 96px;position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
 .eyebrow{display:inline-block;background:rgba(224,168,46,.18);color:var(--gold);border:1px solid rgba(224,168,46,.4);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
 .hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.6rem);margin-bottom:18px}
@@ -123,6 +123,15 @@ footer b{color:#fff;display:block;font-family:Fraunces,serif;font-size:1.1rem;ma
   nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:10px}
   nav.open{display:flex}.burger{display:block}
 }
+html.emb .hero .in{padding:40px 24px 48px;gap:32px}
+html.emb .hero h1{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:12px}
+html.emb .hero p.lead{font-size:1rem;margin-bottom:20px}
+html.emb .eyebrow{margin-bottom:14px}
+html.emb section.blk{padding:44px 24px}
+html.emb .whead{padding:40px 24px 34px}
+html.emb .whead .n{font-size:3.5rem}
+html.emb .idcard{padding:20px}
+html.emb .idcard dl{gap:10px}
 @media print{header,.btns,.arr,.strip{display:none}}
 </style>
 </head>
@@ -143,6 +152,7 @@ footer b{color:#fff;display:block;font-family:Fraunces,serif;font-size:1.1rem;ma
 <div id="lb" onclick="this.classList.remove('on')"><button aria-label="Cerrar">×</button><img alt=""></div>
 
 <script>
+if(self!==top)document.documentElement.classList.add('emb');
 /* ============ DATOS ============ */
 const TEAM=[
  "ARANA MEDINA, John Willen","FLORES COLLAZOS, Carlos","LOAYZA YLLA, Rogelia",
