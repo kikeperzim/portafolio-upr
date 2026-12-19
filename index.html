@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio Académico · Introducción a la Práctica Preprofesional · UPRIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#10213f; --navy2:#1b3566; --red:#a4172e; --red2:#c8283f; --gold:#e0a82e;
+  --ink:#1c2433; --muted:#5b6578; --bg:#f6f4ef; --card:#fff; --line:#e4e0d6;
+  --s1:#a4172e; --s2:#0f7b6c; --s3:#c47a0a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;color:var(--navy)}
+a{color:inherit}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(16,33,63,.97);backdrop-filter:blur(6px);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;letter-spacing:.02em}
+.brand i{width:38px;height:38px;border-radius:9px;background:var(--red);display:grid;place-items:center;font-style:normal;font-family:Fraunces,serif;font-size:1.1rem}
+.brand small{display:block;font-weight:500;opacity:.7;font-size:.72rem}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#cfd8ea;text-decoration:none;padding:8px 13px;border-radius:8px;font-size:.88rem;font-weight:500;transition:.2s}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.on{background:var(--red);color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#3a1d4f 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/pages/t2/p01.jpg) center/cover;opacity:.08;mix-blend-mode:luminosity}
+.hero .in{max-width:1200px;margin:auto;padding:84px 24px 96px;position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(224,168,46,.18);color:var(--gold);border:1px solid rgba(224,168,46,.4);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.6rem);margin-bottom:18px}
+.hero p.lead{font-size:1.1rem;color:#d6def0;max-width:560px;margin-bottom:30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.92rem;text-decoration:none;border:0;cursor:pointer;transition:.2s}
+.btn.pri{background:var(--red2);color:#fff}.btn.pri:hover{background:#e0344c;transform:translateY(-2px)}
+.btn.sec{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}.btn.sec:hover{background:rgba(255,255,255,.22)}
+.btn.out{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.out:hover{border-color:var(--navy)}
+.idcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:28px;backdrop-filter:blur(8px)}
+.idcard dl{display:grid;gap:14px}
+.idcard dt{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.idcard dd{font-size:1rem;color:#fff;font-weight:500}
+/* LAYOUT */
+main{min-height:70vh}
+section.blk{max-width:1200px;margin:auto;padding:68px 24px}
+.sec-title{margin-bottom:34px}
+.sec-title .k{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.sec-title h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-top:6px}
+.sec-title p{color:var(--muted);max-width:720px;margin-top:10px}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(16,33,63,.05);transition:.25s}
+.card.hv:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(16,33,63,.13)}
+.pad{padding:24px}
+.thumb{aspect-ratio:16/9;background:#ddd center/cover no-repeat;position:relative}
+.tag{position:absolute;top:14px;left:14px;color:#fff;font-weight:700;font-size:.74rem;padding:5px 12px;border-radius:99px;letter-spacing:.06em}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.band{background:#fff;border-block:1px solid var(--line)}
+/* weeks timeline */
+.weekcard{display:flex;flex-direction:column}
+.weekcard .pad{flex:1;display:flex;flex-direction:column}
+.weekcard .more{margin-top:auto;padding-top:16px;font-weight:600;color:var(--red);text-decoration:none;font-size:.92rem}
+.chip{display:inline-block;background:#f0ede4;color:var(--navy);border-radius:8px;padding:4px 10px;font-size:.78rem;font-weight:600;margin:0 6px 6px 0}
+/* team */
+.member{display:flex;align-items:center;gap:16px;padding:18px 20px}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-family:Fraunces,serif;font-size:1.15rem;flex:none}
+.member b{display:block;color:var(--navy);font-size:.98rem;line-height:1.25}
+.member span{font-size:.82rem;color:var(--muted)}
+/* week header */
+.whead{color:#fff;padding:64px 24px 56px;position:relative;overflow:hidden}
+.whead .in{max-width:1200px;margin:auto;position:relative}
+.whead .n{font-family:Fraunces,serif;font-size:5.5rem;opacity:.22;line-height:1;font-weight:700}
+.whead h1{color:#fff;font-size:clamp(1.9rem,4vw,3rem);margin:4px 0 10px}
+.whead p{max-width:700px;color:rgba(255,255,255,.88)}
+.crumb{font-size:.85rem;opacity:.8;margin-bottom:12px}
+.crumb a{text-decoration:none;border-bottom:1px dotted}
+/* tabs */
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:30px;flex-wrap:wrap}
+.tab{padding:12px 22px;border:0;background:none;cursor:pointer;font:600 .95rem Inter;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.on{color:var(--navy);border-color:var(--red)}
+/* viewer */
+.viewer{background:#0d1730;border-radius:18px;padding:16px;box-shadow:0 18px 40px rgba(13,23,48,.3)}
+.stage{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.stage img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--navy);font-size:1.3rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.arr:hover{background:#fff}.arr.l{left:12px}.arr.r{right:12px}
+.vbar{display:flex;justify-content:space-between;align-items:center;color:#aab6d3;font-size:.85rem;padding:12px 4px 4px;gap:10px;flex-wrap:wrap}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px}
+.strip img{height:62px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;opacity:.5;cursor:pointer;border:2px solid transparent;flex:none;transition:.2s}
+.strip img.on{opacity:1;border-color:var(--gold)}.strip img:hover{opacity:.9}
+/* text blocks */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+ul.ck{list-style:none;display:grid;gap:10px}
+ul.ck li{padding-left:28px;position:relative;font-size:.96rem}
+ul.ck li::before{content:"✓";position:absolute;left:0;top:0;color:#fff;background:var(--c,var(--red));width:19px;height:19px;border-radius:50%;font-size:.68rem;display:grid;place-items:center;margin-top:3px}
+.quote{border-left:5px solid var(--c,var(--red));background:#fff;padding:22px 26px;border-radius:0 14px 14px 0;font-family:Fraunces,serif;font-size:1.22rem;color:var(--navy);box-shadow:0 2px 10px rgba(16,33,63,.06)}
+.quote small{display:block;margin-top:10px;font-family:Inter;font-size:.82rem;color:var(--muted)}
+.refl{background:linear-gradient(135deg,#fff8e6,#fff);border:1px solid #f0dca4;border-radius:18px;padding:30px}
+.refl h3{display:flex;gap:10px;align-items:center}
+.refl .qq{background:var(--navy);color:#fff;padding:16px 20px;border-radius:12px;margin:16px 0;font-size:.97rem}
+.refl .qq b{color:var(--gold)}
+.note{background:#eef4ff;border:1px dashed #9db6e8;border-radius:12px;padding:14px 18px;font-size:.88rem;color:#2b4a85}
+table{width:100%;border-collapse:collapse;font-size:.93rem;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{background:var(--navy);color:#fff;text-align:left;padding:13px 16px;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
+td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+/* footer */
+footer{background:var(--navy);color:#b9c4df;padding:44px 24px;text-align:center;font-size:.88rem;margin-top:30px}
+footer b{color:#fff;display:block;font-family:Fraunces,serif;font-size:1.1rem;margin-bottom:6px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(5,10,25,.95);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+#lb.on{display:flex}#lb img{max-width:96vw;max-height:92vh;border-radius:6px}
+#lb button{position:absolute;top:16px;right:22px;font-size:2.2rem;background:none;border:0;color:#fff;cursor:pointer}
+.fade{animation:f .45s ease}@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:860px){
+  .hero .in{grid-template-columns:1fr;padding:56px 20px}
+  .two{grid-template-columns:1fr}.g2{grid-template-columns:1fr}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:10px}
+  nav.open{display:flex}.burger{display:block}
+}
+@media print{header,.btns,.arr,.strip{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#/inicio"><i>U</i><span>Portafolio Académico<small>UPRIT · Educación Secundaria</small></span></a>
+    <button class="burger" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menú">☰</button>
+    <nav id="nav"></nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <b>Universidad Privada de Trujillo</b>
+  Educación Secundaria – Ciencias Sociales · Introducción a la Práctica Preprofesional Pedagógica<br>
+  Docente: Mg. Melita Fiorella Uceda Casana · Portafolio académico digital · 2026
+</footer>
+<div id="lb" onclick="this.classList.remove('on')"><button aria-label="Cerrar">×</button><img alt=""></div>
+
+<script>
+/* ============ DATOS ============ */
+const TEAM=[
+ "ARANA MEDINA, John Willen","FLORES COLLAZOS, Carlos","LOAYZA YLLA, Rogelia",
+ "SUTTA HOYOS, Alex","GLORIA SOSA COHELO","EUGENIO ESPINOZA, Jonathan"];
+const initials=n=>{const p=n.replace(",","").split(" ").filter(Boolean);return (p[0][0]+(p[1]||"")[0]).toUpperCase()};
+const COLORS=["#a4172e","#0f7b6c","#c47a0a","#2b4a85","#7a3b8f","#3a7d2c"];
+
+const WEEKS=[
+{id:"semana-1",n:1,color:"var(--s1)",hex:"#a4172e",
+ title:"Qué es y cómo se vive la práctica preprofesional",
+ lead:"Comprendimos el sentido formativo de la práctica, sus fases, sus principios éticos y los límites del rol del practicante frente a dilemas reales del aula.",
+ cover:"assets/pages/a1/p01.jpg",
+ act:{key:"a1",title:"Actividad Formativa N.º 01 · Práctica Preprofesional Docente",pages:11,pdf:"docs/S1_Actividad-Formativa-01.pdf",
+   sum:"Presentación grupal sobre el concepto, los propósitos y las fases de la práctica, con cuadro comparativo de roles y principios éticos.",
+   pts:["La práctica preprofesional conecta los conocimientos universitarios con escenarios reales de enseñanza.",
+        "Cuatro fases orientativas: observación, participación, intervención guiada y reflexión.",
+        "Cinco principios éticos: respeto, confidencialidad, responsabilidad, integridad y cuidado.",
+        "Marco normativo: Diseño Curricular Básico Nacional de la FID (MINEDU) y Ley N.º 28518, Ley N.º 31396 y D. Leg. 1401."]},
+ task:{key:"t1",title:"Tarea 1 · Crónicas de mi primer paso hacia el aula de EBR",pages:13,pdf:"docs/S1_Tarea-01.pdf",
+   sum:"Tres microcasos de dilemas éticos y profesionales en una I.E. de Secundaria, resueltos con análisis, guion de respuesta y propuesta de apoyo pedagógico.",
+   pts:["Microcaso 1 · El límite del rol: el practicante apoya, no reemplaza ni califica evaluaciones oficiales.",
+        "Microcaso 2 · Ética y protección al menor: protocolo en 3 pasos para registrar evidencias (Ley N.º 29733 y Ley N.º 27337).",
+        "Microcaso 3 · De la crítica a la praxis reflexiva (Schön y Perrenoud): observar con evidencia y proponer sin invadir.",
+        "Propuesta: ficha con fuente histórica y tres preguntas de análisis para una actividad de 10–15 min."]},
+ quote:"Observar, ayudar y reflexionar son acciones formativas: nos permiten comprender la realidad educativa y construir propuestas sin invadir responsabilidades.",
+ bajada:"Asumir el rol docente no es reemplazar al titular, sino acompañar con ética y respeto a los derechos de los estudiantes. Resignificar la práctica preprofesional implica verla como espacio de análisis crítico: ante una clase tradicional no descalificamos, preguntamos qué podemos aprender y qué recursos (fuentes históricas, mapas, líneas de tiempo) pueden conectar a los estudiantes con su contexto peruano.",
+ refl:{"r": ["Articulamos el concepto de práctica preprofesional con la realidad peruana mediante microcasos situados en una institución educativa de secundaria de EBR y con el marco normativo nacional (Ley N.º 28518, Ley N.º 29733 y Ley N.º 27337). Elegimos trabajar con casos porque permiten decidir con criterio ético ante dilemas reales, en lugar de memorizar definiciones.", "La principal tensión fue distinguir la colaboración de la sustitución: el deseo de apoyar puede chocar con los límites del rol del practicante. También hubo tensión entre el ideal de la práctica reflexiva y la observación de una clase tradicional basada en copia y memorización, además del reto de documentar evidencias sin vulnerar la imagen de los menores.", "Debemos asumir una postura de respeto y apertura hacia el docente titular, observar con evidencia y no con prejuicios, proponer recursos (fuentes históricas, mapas, líneas de tiempo) solo con su autorización y proteger la identidad de los estudiantes, fundamentando cada decisión didáctica en la normativa y en el contexto."], "refs": ["Ley N.º 28518, Ley sobre Modalidades Formativas Laborales.", "Decreto Legislativo N.º 1401 y D. S. N.º 083-2019-PCM.", "Ley N.º 31396, que reconoce las prácticas como experiencia laboral.", "MINEDU (2019-2020). Diseño Curricular Básico Nacional de la Formación Inicial Docente.", "Ley N.º 29733, de Protección de Datos Personales, y D. S. N.º 016-2024-JUS.", "Ley N.º 27337, Código de los Niños y Adolescentes.", "Ley N.º 29944, Ley de Reforma Magisterial."]}
+},
+{id:"semana-2",n:2,color:"var(--s2)",hex:"#0f7b6c",
+ title:"Diagnosticar el contexto y transformar la enseñanza",
+ lead:"Pasamos del dato a la acción: leímos la realidad educativa y la diversidad de Lambayeque, y reformulamos una clase tradicional de geografía hacia una propuesta crítica y contextualizada en La Libertad.",
+ cover:"assets/pages/t2/p01.jpg",
+ act:{key:"a2",title:"Actividad Formativa N.º 02 · Radiografía Express: del dato a la acción en Lambayeque",pages:9,pdf:"docs/S2_Actividad-Formativa-02.pdf",
+   sum:"Diagnóstico comparado, estudio de caso con enfoque intercultural y propuesta de actividad «Rutas que nos unen: migración e identidad en Lambayeque».",
+   pts:["Barreras socioculturales, curriculares y de integración que enfrentan estudiantes locales, andinos y venezolanos.",
+        "Problema central: la barrera no está en el origen del estudiante, sino en las condiciones que dificultan su inclusión.",
+        "Actividad de 90 min para 2.º de secundaria (ciclo VI): explora, investiga, dialoga y propone un mapa comentado.",
+        "Enfoque transversal intercultural: pertenencia, participación y no discriminación."]},
+ task:{key:"t2",title:"Tarea 2 · Del inventario de ríos a la comprensión del territorio",pages:9,pdf:"docs/S2_Tarea-02.pdf",
+   sum:"Análisis del error pedagógico de una geografía inventarial y propuesta crítica, intercultural y contextualizada para La Libertad.",
+   pts:["Diagnóstico: se memorizan 53 ríos del Pacífico sin analizar la contaminación del río Moche ni el riesgo de quebradas ante El Niño Costero.",
+        "Excluye experiencias de las familias, saberes comunitarios y voces de zonas vulnerables.",
+        "Propósito reformulado con enfoques territorial, intercultural y crítico.",
+        "Pregunta detonadora: ¿por qué conocemos los nombres de nuestros ríos y aun así permitimos que se contaminen?"]},
+ quote:"La geografía no se aprende solo nombrando lugares: se aprende comprendiendo cómo vivimos, nos relacionamos y transformamos nuestro territorio.",
+ bajada:"El aula puede reproducir exclusión cuando no reconoce las trayectorias, saberes e identidades de los estudiantes. Asumir el rol docente de forma crítica significa convertir los contenidos en herramientas para interpretar el territorio peruano: partir de problemas reales como la migración, la contaminación y los riesgos, escuchar a la comunidad y formular preguntas que promuevan el debate y la acción.",
+ refl:{"r": ["Articulamos la interculturalidad y la lectura del territorio con la realidad peruana al diagnosticar Lambayeque (migración andina y venezolana) y al contextualizar la geografía en La Libertad (contaminación del río Moche y riesgo ante El Niño Costero). Elegimos partir de datos oficiales y de problemas locales porque dan sentido al contenido y permiten que el estudiante interprete su propio territorio.", "Resultó difícil evitar estereotipos al hablar de migración y proponer el diálogo de experiencias sin obligar a nadie a revelar su historia personal. También surgió la tensión entre los contenidos inventariales del currículo tradicional y la necesidad de problematizar, así como el reto de contrastar fuentes y seleccionar indicadores pertinentes.", "Debemos asumir una postura intercultural y crítica: reconocer los saberes de las familias y comunidades, formular preguntas problematizadoras, usar fuentes confiables y plantear acciones concretas de convivencia y cuidado del ambiente, de modo que el estudiante comprenda el territorio para participar en su transformación."], "refs": ["INEI (2026). Lambayeque: Compendio Estadístico 2025.", "Minedu–ESCALE (2025). Censo Educativo 2025.", "Minedu–UMC (2026). Evaluación Nacional de Logros de Aprendizaje, ENLA 2025.", "Minedu (2025). Resultados ENLA 2024: informes nacionales y regionales.", "CEPLAN (2026). Reporte de tendencia territorial.", "Consejo Nacional de Educación (2025). Reporte de Seguimiento 2024 – Lambayeque.", "Observatorio Conecta (2026). Ficha regional Lambayeque.", "Minedu (2016). Currículo Nacional de la Educación Básica."]}
+},
+{id:"semana-3",n:3,color:"var(--s3)",hex:"#c47a0a",
+ title:"Diseñar una sesión contextualizada: El Niño y la canasta familiar",
+ lead:"Integramos todo lo aprendido en una propuesta de sesión de Ciencias Sociales (ciclo VI) alineada al CNEB, con situación significativa, competencia, desempeños, criterios y evidencia.",
+ cover:"assets/pages/a3/p01.jpg",
+ act:{key:"a3",title:"Actividad Formativa N.º 03 · ¿Cómo impacta el Fenómeno El Niño en la canasta familiar?",pages:14,pdf:"docs/S3_Actividad-Formativa-03.pdf",
+   sum:"Matriz de articulación curricular (Grupo 6): contexto en Piura, cadena clima → precios, agentes económicos, competencia, desempeños y evaluación formativa.",
+   pts:["Cadena: lluvias intensas → daños agrícolas → deterioro vial → precios al alza.",
+        "Competencia: gestiona responsablemente los recursos económicos (enfoque ambiental).",
+        "Evidencia: infografía «Una canasta que rinda más» con presupuesto referencial de S/ 1,800.",
+        "Secuencia de 3 sesiones de 90 min (problematizar, contrastar, elaborar y sustentar) con rúbrica y escalera de retroalimentación."]},
+ task:{key:"t3",title:"Tarea 3 · Propuesta ganadora de sesión de aprendizaje",pages:13,pdf:"docs/S3_Tarea-03.pdf",
+   sum:"Selección de la propuesta ganadora entre seis temas del equipo y desarrollo de la sesión: título, situación significativa, propósito y reto en equipos.",
+   pts:["Seis propuestas: informalidad en Lambayeque, desempleo en Piura, El Niño, Ley de la Mape, leptospirosis en Ucayali e inflación en el Perú.",
+        "Propuesta ganadora: El Fenómeno del Niño y el impacto en la canasta básica familiar.",
+        "Situación significativa con presupuesto familiar de S/ 1,800 y 149 productos con alzas en Piura (nov. 2026).",
+        "Reto: una canasta que rinda más, con sustituciones saludables, accesibles y tres recomendaciones."]},
+ quote:"Cada decisión de consumo responsable nace de comprender cómo el clima, la producción y el transporte llegan hasta la mesa de las familias.",
+ bajada:"Resignificar los contenidos es conectarlos con una problemática cercana: el precio de los alimentos tras El Niño. Como docentes asumimos el rol de guías que parten de datos reales (BCRP, SENAMHI, ENFEN), plantean preguntas críticas y orientan decisiones económicas responsables, para que el estudiante vincule la economía con su vida familiar y con el contexto peruano.",
+ refl:{"r": ["Articulamos la competencia «Gestiona responsablemente los recursos económicos» con la realidad peruana mediante el impacto de El Niño en la canasta familiar de Piura. Elegimos una situación significativa con cifras reales (presupuesto referencial de S/ 1,800 y fuentes del BCRP, SENAMHI y ENFEN) porque conecta la economía con la vida cotidiana del estudiante.", "La principal dificultad fue pasar de la matriz curricular (competencia, desempeños y criterios) a una secuencia viable de tres sesiones, y elegir una sola propuesta entre seis temas posibles. También hubo que trabajar con datos cambiantes y con precios que varían por zona, evitando generalizar.", "Debemos asumir el rol de guía: partir de datos reales, plantear preguntas críticas, evaluar de forma formativa con rúbrica y retroalimentación, y orientar decisiones de consumo responsable y de prevención económica para que el saber conceptual se convierta en comprensión activa de la realidad del país."], "refs": ["Minedu. Programa Curricular de Educación Secundaria – Ciencias Sociales (ciclo VI).", "BCRP (2024). Memoria 2023: impactos de El Niño en la actividad agropecuaria de la costa norte.", "BCRP (2025). Encuentro Económico Región Piura: estacionalidad de eventos naturales (2003–2024).", "Agencia Andina (3 de setiembre de 2025). Riesgos del Fenómeno El Niño para cultivos de Piura.", "Universidad Privada de Trujillo. Tarea N.º 01: «Misión curricular: Rescatando el territorio en el aula»."]}
+}];
+
+const RQ=["¿De qué manera articulaste este contenido conceptual para abordar la realidad peruana en tu práctica pedagógica y qué razones justificaron la elección de tu estrategia?", "¿Qué dificultades, tensiones o imprevistos (teóricos, metodológicos o del contexto) identificaste al momento de llevar este contenido a la práctica?", "¿Qué postura y decisiones didácticas debo tomar como docente para articular este saber conceptual con la comprensión activa de la realidad pedagógica peruana en el aula de secundaria?"];
+const Q1="¿Cómo puedo asumir mi rol de docente para resignificar este concepto y transformarlo en una herramienta de análisis crítico que conecte a los estudiantes con el contexto peruano?";
+
+/* ============ HELPERS ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const pad=n=>String(n).padStart(2,"0");
+const pages=(k,n)=>Array.from({length:n},(_,i)=>`assets/pages/${k}/p${pad(i+1)}.jpg`);
+function openLB(src){const lb=$("#lb");$("img",lb).src=src;lb.classList.add("on")}
+const viewers={};
+function viewer(id,key,n,pdf,title){
+  viewers[id]={i:0,list:pages(key,n)};
+  return `<div class="viewer" id="v-${id}">
+   <div class="stage"><img alt="${title}" onclick="openLB(this.src)">
+     <button class="arr l" onclick="go('${id}',-1)" aria-label="Anterior">‹</button>
+     <button class="arr r" onclick="go('${id}',1)" aria-label="Siguiente">›</button></div>
+   <div class="vbar"><span class="cnt"></span><span><a class="btn sec" style="padding:7px 14px;font-size:.8rem" href="${pdf}" target="_blank">⬇ Ver / descargar PDF</a></span></div>
+   <div class="strip">${viewers[id].list.map((s,i)=>`<img src="${s}" loading="lazy" onclick="goTo('${id}',${i})" alt="Lámina ${i+1}">`).join("")}</div></div>`;
+}
+function paint(id){const v=viewers[id],r=$("#v-"+id);if(!r)return;
+  $(".stage img",r).src=v.list[v.i];$(".cnt",r).textContent=`Lámina ${v.i+1} de ${v.list.length}`;
+  [...r.querySelectorAll(".strip img")].forEach((e,i)=>{e.classList.toggle("on",i===v.i);if(i===v.i)e.scrollIntoView({block:"nearest",inline:"center"})})}
+function go(id,d){const v=viewers[id];v.i=(v.i+d+v.list.length)%v.list.length;paint(id)}
+function goTo(id,i){viewers[id].i=i;paint(id)}
+function title(k,h,p){return `<div class="sec-title"><div class="k">${k}</div><h2>${h}</h2>${p?`<p>${p}</p>`:""}</div>`}
+
+/* ============ VISTAS ============ */
+function vInicio(){
+ return `
+ <section class="hero"><div class="in">
+  <div class="fade">
+   <span class="eyebrow">Evaluación parcial (EP) · Semanas 1 a 3</span>
+   <h1>Portafolio académico de práctica preprofesional</h1>
+   <p class="lead">Un recorrido reflexivo por nuestras tres primeras semanas de formación: de comprender la práctica docente a diseñar experiencias críticas, interculturales y contextualizadas en Ciencias Sociales.</p>
+   <div class="btns"><a class="btn pri" href="#/semana-1">Comenzar el recorrido →</a><a class="btn sec" href="#/semana-3">Ir a la última semana</a></div>
+  </div>
+  <div class="idcard fade"><dl>
+   <div><dt>Facultad · Ciclo</dt><dd>Derecho y Ciencias Sociales · VI ciclo · Unidad I</dd></div>
+   <div><dt>Carrera</dt><dd>Educación Secundaria – Ciencias Sociales</dd></div>
+   <div><dt>Asignatura</dt><dd>Introducción a la Práctica Preprofesional Pedagógica</dd></div>
+   <div><dt>Docente</dt><dd>Mg. Melita Fiorella Uceda Casana</dd></div>
+   <div><dt>Integrantes</dt><dd>${TEAM.length} estudiantes · Grupo de trabajo</dd></div>
+  </dl></div>
+ </div></section>
+
+ <div class="band"><section class="blk">
+  ${title("Ruta del portafolio","Tres semanas, seis productos","Cada semana integra una actividad formativa y una tarea, con su reflexión crítica final.")}
+  <div class="grid g3">
+  ${WEEKS.map(w=>`<div class="card hv weekcard">
+    <div class="thumb" style="background-image:url(${w.cover})"><span class="tag" style="background:${w.hex}">SEMANA ${w.n}</span></div>
+    <div class="pad"><h3>${w.title}</h3><p>${w.lead}</p><div style="margin-top:14px"><span class="chip">Actividad ${pad(w.n)}</span><span class="chip">Tarea ${w.n}</span></div>
+    <a class="more" href="#/${w.id}">Ver semana ${w.n} →</a></div></div>`).join("")}
+  </div></section></div>
+
+ <section class="blk">
+  ${title("Índice de evidencias","Todos los productos del portafolio","Sección EP · Unidad I")}
+  <table><tr><th>Semana</th><th>Producto</th><th>Tipo de evidencia</th></tr>
+  ${WEEKS.map(w=>`<tr><td><b>${w.n}</b></td><td>${w.act.title.split("·")[1].trim()}<br><small style="color:var(--muted)">${w.act.title.split("·")[0].trim()}</small></td><td>Presentación e infografía</td></tr>
+  <tr><td></td><td>${w.task.title.split("·")[1].trim()}<br><small style="color:var(--muted)">${w.task.title.split("·")[0].trim()}</small></td><td>Análisis argumentativo y propuesta pedagógica</td></tr>`).join("")}</table>
+ </section>
+
+ <section class="blk">
+  ${title("Propósito","¿Para qué sirve este portafolio?")}
+  <div class="grid g3">
+   ${[["Consolidar","Reúne de forma organizada todos los productos elaborados en las sesiones de clase."],
+      ["Evidenciar","Muestra el desarrollo progresivo de competencias y del pensamiento crítico."],
+      ["Autoevaluar","Promueve la reflexión y la capacidad de autoevaluación de cada integrante."]].map((x,i)=>
+    `<div class="card pad" style="border-top:5px solid ${COLORS[i]}"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}
+  </div></section>
+
+ <div class="band"><section class="blk">
+  ${title("Equipo","Integrantes")}
+  <div class="grid g3">${TEAM.map((m,i)=>`<div class="card member"><div class="av" style="background:${COLORS[i]}">${initials(m)}</div><div><b>${m}</b><span>Educación Secundaria · Ciencias Sociales</span></div></div>`).join("")}</div>
+ </section></div>`;
+}
+
+function vSemana(w){
+ const blocks=[w.act,w.task];
+ return `
+ <div class="whead" style="background:linear-gradient(120deg,${w.hex},#10213f 130%)">
+  <div class="in fade"><div class="crumb"><a href="#/inicio">Inicio</a> / Semana ${w.n}</div>
+   <div class="n">0${w.n}</div><h1>${w.title}</h1><p>${w.lead}</p></div></div>
+ <section class="blk" style="--c:${w.hex}">
+  <div class="tabs">
+    <button class="tab on" data-t="act" onclick="tab(this)">Actividad formativa</button>
+    <button class="tab" data-t="task" onclick="tab(this)">Tarea ${w.n}</button>
+    <button class="tab" data-t="refl" onclick="tab(this)">Bajada pedagógica y reflexión</button>
+  </div>
+  ${[["act",w.act],["task",w.task]].map(([k,b],i)=>`
+  <div class="pane" data-p="${k}" style="${i?'display:none':''}">
+   <div class="sec-title"><div class="k" style="color:${w.hex}">${k=="act"?"Actividad formativa":"Tarea"} ${pad(w.n)}</div><h2 style="font-size:1.8rem">${b.title}</h2><p>${b.sum}</p></div>
+   <div class="two" style="margin-bottom:34px">
+     <div class="card pad"><h3 style="font-size:1.1rem;margin-bottom:14px">Ideas clave</h3><ul class="ck">${b.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+     <div class="card" style="overflow:hidden"><div class="thumb" style="height:100%;aspect-ratio:auto;min-height:260px;background-image:url(assets/pages/${b.key}/p02.jpg);cursor:zoom-in" onclick="openLB('assets/pages/${b.key}/p02.jpg')"></div></div>
+   </div>
+   ${viewer(w.id+k,b.key,b.pages,b.pdf,b.title)}
+  </div>`).join("")}
+  <div class="pane" data-p="refl" style="display:none">
+    <div class="quote">“${w.quote}”<small>Idea fuerza de la semana ${w.n}</small></div>
+    <div class="refl" style="margin-top:26px">
+     <h3>🧭 Enfoque crítico-pedagógico · bajada pedagógica</h3>
+     <div class="qq"><b>Pregunta:</b> ${Q1}</div>
+     <p>${w.bajada}</p>
+    </div>
+    <div class="sec-title" style="margin:38px 0 20px"><div class="k" style="color:${w.hex}">Reflexión de la sección</div><h2 style="font-size:1.6rem">Semana ${w.n}: mirada crítica y autocrítica</h2></div>
+    <div class="grid">${RQ.map((q,i)=>`<div class="card pad" style="border-left:6px solid ${w.hex}"><h3 style="font-size:1rem">${i+1}. ${q}</h3><p style="color:var(--ink);margin-top:10px">${w.refl.r[i]}</p></div>`).join("")}</div>
+    <div class="card pad" style="margin-top:22px"><h3 style="font-size:1.1rem">Fuentes y referencias</h3><ul class="ck" style="margin-top:12px">${w.refl.refs.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:46px;gap:12px;flex-wrap:wrap">
+    ${w.n>1?`<a class="btn out" href="#/semana-${w.n-1}">← Semana ${w.n-1}</a>`:`<a class="btn out" href="#/inicio">← Inicio</a>`}
+    ${w.n<3?`<a class="btn pri" href="#/semana-${w.n+1}">Semana ${w.n+1} →</a>`:`<a class="btn pri" href="#/ef">Evaluación final →</a>`}
+  </div>
+ </section>`;
+}
+
+function vEF(){
+ return `
+ <div class="whead" style="background:linear-gradient(120deg,#10213f,#3a1d4f)"><div class="in fade"><div class="crumb"><a href="#/inicio">Inicio</a> / Evaluación final</div>
+  <div class="n">EF</div><h1>Evaluación final · Unidad II</h1><p>Semanas 5 a 7. Esta sección se completará con los productos de la segunda unidad. Su exposición iniciará con las conclusiones de la Unidad I.</p></div></div>
+ <section class="blk">
+  <div class="grid g3">
+   ${[5,6,7].map((n,i)=>`<div class="card pad" style="border-top:5px solid ${COLORS[i]};text-align:center"><div style="font-family:Fraunces,serif;font-size:3rem;color:${COLORS[i]};opacity:.5">${n}</div><h3>Semana ${n}</h3><p>Próximamente: actividad formativa, tarea, bajada pedagógica y reflexión.</p></div>`).join("")}
+  </div>
+  <div style="margin-top:40px"><a class="btn out" href="#/semana-3">← Semana 3</a></div>
+ </section>`;
+}
+
+/* ============ ROUTER ============ */
+const NAV=[["inicio","Inicio"],["semana-1","Semana 1"],["semana-2","Semana 2"],["semana-3","Semana 3"],["ef","Evaluación final (EF)"]];
+function tab(b){const r=b.closest("section");r.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  r.querySelectorAll(".pane").forEach(p=>p.style.display=p.dataset.p===b.dataset.t?"":"none")}
+function route(){
+ const h=(location.hash.replace("#/","")||"inicio");
+ const w=WEEKS.find(x=>x.id===h);
+ $("#app").innerHTML=w?vSemana(w):h==="ef"?vEF():vInicio();
+ $("#nav").innerHTML=NAV.map(([id,l])=>`<a href="#/${id}" class="${id===h||(!w&&h!=="ef"&&id==="inicio")?"on":""}">${l}</a>`).join("");
+ $("nav").classList.remove("open");
+ Object.keys(viewers).forEach(paint);window.scrollTo(0,0);document.title=(w?w.title+" · ":"")+"Portafolio Académico · UPRIT";
+}
+addEventListener("hashchange",route);route();
+addEventListener("keydown",e=>{const lb=$("#lb");if(e.key==="Escape")lb.classList.remove("on");
+  const v=document.querySelector(".pane:not([style*='none']) .viewer");if(v&&!lb.classList.contains("on")){
+   const id=v.id.slice(2);if(e.key==="ArrowRight")go(id,1);if(e.key==="ArrowLeft")go(id,-1)}});
+</script>
+</body>
+</html>
